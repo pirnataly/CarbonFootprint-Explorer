@@ -5,10 +5,12 @@ import { fetchCountries } from './service/fetchCountries';
 import Loading from './ui/Loading';
 
 function App() {
+  const countriesPromise = fetchCountries();
+
   return (
-    <div>
+    <div id={'app'}>
       <Suspense fallback={<Loading />}>
-        <CountriesList fetchPromise={fetchCountries()} />
+        <CountriesList countriesPromise={countriesPromise} />
       </Suspense>
     </div>
   );

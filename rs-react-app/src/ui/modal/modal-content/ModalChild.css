@@ -1,0 +1,25 @@
+.extra-fields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.extra-field {
+  list-style-type: none;
+}
+
+.extra-field__button {
+  outline: none;
+  background-color: lightgray;
+  font-size: 10px;
+}
+
+.extra-field__button:active {
+  background-color: #535bf2;
+}
+
+@media (hover: hover) {
+  .extra-field__button:hover {
+    cursor: pointer;
+  }
+}
