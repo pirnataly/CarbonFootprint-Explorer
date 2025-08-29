@@ -1,18 +1,19 @@
 import { ModalProps } from '../../types/types';
 import './Modal.css';
 import { createPortal } from 'react-dom';
-import { useState } from 'react';
 import ModalChild from './modal-content/ModalChild';
 
-const Modal = ({ open, close, addItem, list, settings }: ModalProps) => {
-  const [additional, setAdditional] = useState<string[]>([]);
+const Modal = ({
+  open,
+  close,
+  addItem,
+  list,
+  settings,
+  removeItem,
+}: ModalProps) => {
   if (!open) return null;
   const portalRoot = document.getElementById('app');
   if (!portalRoot) return null;
-
-  function addField(chosenItem: string) {
-    setAdditional([...additional, chosenItem]);
-  }
 
   return createPortal(
     <>
@@ -23,7 +24,6 @@ const Modal = ({ open, close, addItem, list, settings }: ModalProps) => {
             className="button modal__button"
             tabIndex={1}
             onClick={() => {
-              addItem(additional);
               close();
             }}
           >
@@ -32,7 +32,12 @@ const Modal = ({ open, close, addItem, list, settings }: ModalProps) => {
         </div>
         <main className="modal__main">
           <h2 className="modal__heading">Add extra fields</h2>
-          <ModalChild list={list} addField={addField} chosenFields={settings} />
+          <ModalChild
+            list={list}
+            addItem={addItem}
+            removeItem={removeItem}
+            settings={settings}
+          />
         </main>
       </div>
     </>,

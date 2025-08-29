@@ -2,15 +2,21 @@ import './ModalChild.css';
 import { ModalChildProps } from '../../../types/types';
 import ListItem from './listitem/ListItem';
 
-const ModalChild = ({ list, addField, chosenFields }: ModalChildProps) => {
+const ModalChild = ({
+  list,
+  addItem,
+  settings,
+  removeItem,
+}: ModalChildProps) => {
   return (
     <ul className="extra-fields">
-      {list.map((liItem) => (
+      {list.map((liItem, index) => (
         <ListItem
-          key={liItem}
+          key={`${liItem}-${index}`}
           liItem={liItem}
-          addField={addField}
-          chosenFields={chosenFields}
+          addItem={addItem}
+          removeItem={removeItem}
+          settings={settings}
         />
       ))}
     </ul>

@@ -97,17 +97,16 @@ export type ModalProps = {
   open: boolean;
   close: () => void;
   list: string[];
-  addItem: (item: string[]) => void;
+  addItem: (item: string) => void;
+  removeItem: (str: string) => void;
   settings: string[];
 };
 
-export type ModalChildProps = Pick<ModalProps, 'list'> & {
-  addField: (str: string) => void;
-  chosenFields: string[];
-};
+export type ModalChildProps = Pick<
+  ModalProps,
+  'list' | 'addItem' | 'removeItem' | 'settings'
+>;
 
-export type ListItemProps = {
+export type ListItemProps = Omit<ModalChildProps, 'list'> & {
   liItem: string;
-  chosenFields: string[];
-  addField: (str: string) => void;
 };

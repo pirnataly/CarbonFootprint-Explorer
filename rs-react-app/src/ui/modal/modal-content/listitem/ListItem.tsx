@@ -1,21 +1,26 @@
 import { ListItemProps } from '../../../../types/types';
+import './ListItem.css';
 import { useState } from 'react';
 
-const ListItem = ({ liItem, chosenFields, addField }: ListItemProps) => {
-  const [disabled, setDisabled] = useState(chosenFields.includes(liItem));
+const ListItem = ({ liItem, settings, addItem, removeItem }: ListItemProps) => {
+  const [disabled, setDisabled] = useState(settings.includes(liItem));
+  const classname = disabled
+    ? 'extra-field__button extra-field__button_disabled'
+    : 'extra-field__button ';
 
-  function addColumnAndSetDisabled() {
-    setDisabled(true);
-    addField(liItem);
+  function addOrRemoveColumn() {
+    if (disabled) {
+      removeItem(liItem);
+      setDisabled(false);
+    } else {
+      addItem(liItem);
+      setDisabled(true);
+    }
   }
 
   return (
     <li className="extra-field">
-      <button
-        className="extra-field__button"
-        disabled={disabled}
-        onClick={addColumnAndSetDisabled}
-      >
+      <button className={classname} onClick={addOrRemoveColumn}>
         {liItem}
       </button>
     </li>
