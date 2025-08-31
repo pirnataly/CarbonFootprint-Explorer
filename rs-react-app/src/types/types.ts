@@ -1,10 +1,7 @@
 export type Country = { iso_code?: string; data: DataItem[] };
 
-type YearType = {
-  year: number;
-};
-
 type DataItemType = {
+  year: number;
   cement_co2: number;
   cement_co2_per_capita: number;
   cumulative_cement_co2: number;
@@ -83,14 +80,14 @@ type DataItemType = {
   share_global_other_co2: number;
 };
 
-export type DataItem = Partial<DataItemType> & YearType;
+export type DataItem = Partial<DataItemType>;
 
 export type DataItemIndexed = { [key: string]: number };
 
 export type CountriesIndexed = { [countryName: string]: Country };
 
 export type CountriesListProps = {
-  countriesPromise: Promise<[CountriesIndexed, string[]]>;
+  countriesPromise: Promise<[CountriesIndexed, string[], string[]]>;
 };
 
 export type ModalProps = {
@@ -109,4 +106,23 @@ export type ModalChildProps = Pick<
 
 export type ListItemProps = Omit<ModalChildProps, 'list'> & {
   liItem: string;
+};
+
+export type OptionType = {
+  value: string;
+  name: string;
+};
+
+export type SelectProps = {
+  options: OptionType[];
+  defaultValue: string;
+  value: string;
+  onchange: (str: string) => void;
+};
+
+export type CountriesDataType = {
+  settings: string[];
+  countriesKeys: string[];
+  selectedYear: number | null;
+  countries: CountriesIndexed;
 };

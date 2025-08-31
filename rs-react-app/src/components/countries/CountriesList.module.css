@@ -20,17 +20,9 @@ th {
   background-color: #f5f5f5;
 }
 
-.tr.new-entry {
-  animation: highlight 3s ease-out;
-}
-
-@keyframes highlight {
-  from {
-    background-color: rgba(247, 49, 73, 0.5);
-  }
-  to {
-    background-color: transparent;
-  }
+.highlighted {
+  background-color: rgba(247, 49, 73, 0.5);
+  transition: background-color 0.5s ease-in-out;
 }
 
 @media (max-width: 866px) {

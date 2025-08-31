@@ -1,11 +1,12 @@
-import { use, useEffect, useState } from 'react';
-import { CountriesListProps, DataItemIndexed } from '../../types/types';
-import classes from './CountriesList.module.css';
-import { getChild } from '../../utils/utils';
+import { use, useEffect, useMemo, useState } from 'react';
+import { CountriesListProps, Country } from '../../types/types';
 import Modal from '../../ui/modal/Modal';
+import Select from '../../ui/select/Select';
+import CountriesData from './CountriesData/CountriesData';
 
 const CountriesList = ({ countriesPromise }: CountriesListProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [selectedYear, setSelectedYear] = useState<number | null>(null);
   const [settings, setSettings] = useState([
     'name',
     'year',
@@ -14,8 +15,51 @@ const CountriesList = ({ countriesPromise }: CountriesListProps) => {
     'co2',
     'co2_per_capita',
   ]);
-  const [countries, extraFields] = use(countriesPromise);
-  const countriesKeys = Object.keys(countries);
+  const [countriesList, extraFields, years] = use(countriesPromise);
+  const yearsObjectArr = years.map((year) => ({
+    name: year,
+    value: year,
+  }));
+
+  const countriesKeys = Object.keys(countriesList);
+
+  const countries = useMemo(() => {
+    const newCountries = Object.entries(countriesList);
+    if (selectedYear) {
+      const filtered = newCountries.filter((country) => {
+        const data = country[1].data;
+        const selectedData = data.find(
+          (dataItem) => dataItem.year === selectedYear
+        );
+        return !!selectedData;
+      });
+      return filtered.map(([name, country]: [string, Country]) => {
+        return [
+          name,
+          {
+            ...country,
+            data: country.data.filter((d) => d.year === selectedYear),
+          },
+        ];
+      });
+    }
+    return newCountries.map(([name, country]: [string, Country]) => {
+      return [
+        name,
+        {
+          ...country,
+          data:
+            country.data.length > 0
+              ? [country.data[country.data.length - 1]]
+              : [],
+        },
+      ];
+    });
+  }, [selectedYear, countriesList]);
+
+  function changeYear(year: string) {
+    setSelectedYear(Number(year));
+  }
 
   function addItem(item: string) {
     setSettings([...settings, item]);
@@ -48,41 +92,19 @@ const CountriesList = ({ countriesPromise }: CountriesListProps) => {
         removeItem={removeItem}
         settings={settings}
       />
-      <div className={classes.countriesData}>
-        <table>
-          <thead>
-            <tr>
-              {settings.map((settingsItem) => (
-                <th key={settingsItem}>{settingsItem}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {countriesKeys.map((countryKey) => {
-              const latest =
-                countries[countryKey].data[
-                  countries[countryKey].data.length - 1
-                ];
-              return (
-                <tr key={countryKey} className={classes.tr}>
-                  {settings.map((settingItem) => (
-                    <td data-label={settingItem} key={settingItem}>
-                      {getChild(
-                        settingItem,
-                        countries,
-                        countryKey,
-                        latest as DataItemIndexed
-                      )}
-                    </td>
-                  ))}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <Select
+        value={String(selectedYear)}
+        onchange={changeYear}
+        options={yearsObjectArr}
+        defaultValue={'Choose year'}
+      />
+      <CountriesData
+        settings={settings}
+        countries={Object.fromEntries(countries)}
+        selectedYear={selectedYear}
+        countriesKeys={countriesKeys}
+      ></CountriesData>
     </>
   );
 };
-
 export default CountriesList;
